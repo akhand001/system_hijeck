@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM_HIJACKED.exe - Happy Birthday! 👑</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Source+Code+Pro:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Code Pro', monospace;
+            background: #0a0a0a;
+            color: #00ff00;
+            overflow-x: hidden;
+            cursor: crosshair;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: -1;
+        }
+
+        .matrix-char {
+            position: absolute;
+            color: #00ff00;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 14px;
+            animation: matrixfall linear infinite;
+        }
+
+        @keyframes matrixfall {
+            0% { transform: translateY(-100vh); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        .hijack-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+            transition: opacity 1s ease;
+        }
+
+        .terminal {
+            background: #000;
+            border: 2px solid #00ff00;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 600px;
+            box-shadow: 0 0 30px #00ff00;
+            animation: terminalGlow 2s infinite alternate;
+        }
+
+        @keyframes terminalGlow {
+            0% { box-shadow: 0 0 30px #00ff00; }
+            100% { box-shadow: 0 0 50px #00ff00; }
+        }
+
+        .terminal-header {
+            color: #ff0000;
+            font-family: 'Orbitron', monospace;
+            font-size: 18px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .loading-text {
+            color: #00ff00;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-family: 'Source Code Pro', monospace;
+        }
+
+        .typing-text {
+            border-right: 2px solid #00ff00;
+            animation: blink 1s infinite;
+            display: inline-block;
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: #00ff00; }
+            51%, 100% { border-color: transparent; }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #333;
+            border: 1px solid #00ff00;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff0000, #00ff00);
+            width: 0%;
+            animation: hackProgress 4s ease-in-out forwards;
+        }
+
+        @keyframes hackProgress {
+            to { width: 100%; }
+        }
+
+        .main-content {
+            opacity: 0;
+            transition: opacity 2s ease;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hacker-header {
+            font-family: 'Orbitron', monospace;
+            font-size: 3em;
+            color: #00ff00;
+            text-align: center;
+            text-shadow: 0 0 20px #00ff00;
+            animation: glitchEffect 3s infinite;
+            margin: 30px 0;
+        }
+
+        @keyframes glitchEffect {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-2px); }
+            40% { transform: translateX(2px); }
+            60% { transform: translateX(-1px); }
+            80% { transform: translateX(1px); }
+        }
+
+        .system-info {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #00ff00;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+            font-family: 'Source Code Pro', monospace;
+            color: #00ff00;
+            border-radius: 5px;
+        }
+
+        .interactive-zone {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .hack-card {
+            background: #111;
+            border: 2px solid #00ff00;
+            border-radius: 10px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .hack-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #00ff00;
+            border-color: #ff0000;
+        }
+
+        .hack-card h3 {
+            color: #ff0000;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .hack-card p {
+            color: #00ff00;
+            line-height: 1.6;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 14px;
+        }
+
+        .terminal-window {
+            position: fixed;
+            top: 20px;
+            right: -500px;
+            background: #000;
+            border: 2px solid #00ff00;
+            border-radius: 8px;
+            padding: 20px;
+            transition: right 0.8s ease;
+            z-index: 10000;
+            max-width: 450px;
+            box-shadow: 0 0 25px #00ff00;
+        }
+
+        .terminal-window.show {
+            right: 20px;
+        }
+
+        .status-bar {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #000;
+            border: 1px solid #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            z-index: 10000;
+            font-family: 'Source Code Pro', monospace;
+        }
+
+        .status-title {
+            color: #ff0000;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .hack-badge {
+            display: inline-block;
+            background: #333;
+            color: #00ff00;
+            padding: 5px 12px;
+            border: 1px solid #00ff00;
+            margin: 3px;
+            font-size: 11px;
+        }
+
+        .achievement-terminal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: #000;
+            border: 3px solid #ff0000;
+            color: #00ff00;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            z-index: 10001;
+            transition: transform 0.5s ease;
+            box-shadow: 0 0 50px #ff0000;
+        }
+
+        .achievement-terminal.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .hidden-exploit {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #ff0000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: blink 1.5s infinite;
+        }
+
+        .hidden-exploit:hover {
+            background: #00ff00;
+            transform: scale(2);
+            box-shadow: 0 0 15px #00ff00;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .story-terminal {
+            background: rgba(0, 0, 0, 0.95);
+            border: 2px solid #00ff00;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10002;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .story-content {
+            max-width: 700px;
+            background: #111;
+            padding: 30px;
+            border: 2px solid #00ff00;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .story-text {
+            color: #00ff00;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-family: 'Source Code Pro', monospace;
+        }
+
+        .hack-button {
+            background: #333;
+            color: #00ff00;
+            border: 2px solid #00ff00;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            font-family: 'Source Code Pro', monospace;
+            transition: all 0.3s ease;
+        }
+
+        .hack-button:hover {
+            background: #00ff00;
+            color: #000;
+            box-shadow: 0 0 15px #00ff00;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: #ff0000;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            width: 25px;
+            height: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg" id="matrixBg"></div>
+
+    <div class="hijack-overlay" id="loadingScreen">
+        <div class="terminal">
+            <div class="terminal-header">[SYSTEM BREACH DETECTED]</div>
+            <div class="loading-text" id="loadingText">
+                <span class="typing-text">INITIALIZING BIRTHDAY_HACK.exe...</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div style="margin-top: 20px; color: #ff0000; font-size: 12px;">
+                >>> UNAUTHORIZED ACCESS BY: YOUR_LOVING_PATISEV.exe<br>
+                >>> TARGET: MOST_BEAUTIFUL_DHRMPATNI.sys<br>
+                >>> PAYLOAD: INFINITE_LOVE.dll<br>
+                >>> DATE: SEPTEMBER_3RD_2025
+            </div>
+        </div>
+    </div>
+
+    <div class="status-bar">
+        <div class="status-title">[HACK_STATUS]</div>
+        <div id="badgeContainer"></div>
+        <div style="margin-top: 10px; color: #00ff00;">
+            <small>EXPLOITS: <span id="surpriseCount" style="color: #ff0000;">0</span>/8</small>
+        </div>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <h1 class="hacker-header">
+            &gt; HAPPY_BIRTHDAY_MERI_JAAN.exe &lt;
+        </h1>
+        
+        <div class="system-info">
+            <div style="color: #ff0000;">[SYSTEM_HIJACKED_BY_LOVE]</div>
+            <div>TARGET_USER: MY_BEAUTIFUL_WIFE</div>
+            <div>DATE: SEPTEMBER_3RD_2025</div>
+            <div>STATUS: BIRTHDAY_PROTOCOL_ACTIVATED</div>
+            <div>MESSAGE: _I_LOVES_YOU_INFINITELY_AND_BEYOND</div>
+            <div style="color: #ff0000;">WARNING: HEART_OVERFLOW_DETECTED</div>
+        </div>
+        
+        <div class="interactive-zone">
+            <div class="hack-card" onclick="executeMemoryHack()">
+                <h3>&gt; MEMORY_DATABASE.access</h3>
+                <p>>>> Accessing encrypted memories...<br>
+                >>> Decrypting beautiful moments...<br>
+                >>> Status: LOVE_OVERFLOW_ERROR</p>
+            </div>
+
+            <div class="hack-card" onclick="executeLoveQuiz()">
+                <h3>&gt; LOVE_CALCULATOR.run</h3>
+                <p>>>> Running love algorithms...<br>
+                >>> Processing wife.beauty_level...<br>
+                >>> Result: INFINITE_VALUE_EXCEEDED</p>
+            </div>
+
+            <div class="hack-card" onclick="executePhotoGallery()">
+                <h3>&gt; PHOTO_VAULT.decrypt</h3>
+                <p>>>> Unlocking image database...<br>
+                >>> Scanning for perfect moments...<br>
+                >>> Found: ALL_PHOTOS_ARE_MASTERPIECES</p>
+            </div>
+
+            <div class="hack-card" onclick="executeLoveLetters()">
+                <h3>&gt; HEART_MESSAGES.exe</h3>
+                <p>>>> Compiling love letters...<br>
+                >>> Encoding deepest feelings...<br>
+                >>> Output: MY_JAAN_IS_EVERYTHING.txt</p>
+            </div>
+
+            <div class="hack-card" onclick="executeFutureDreams()">
+                <h3>&gt; FUTURE_VISION.predict</h3>
+                <p>>>> Running predictive algorithms...<br>
+                >>> Calculating happiness levels...<br>
+                >>> Forecast: ETERNAL_BLISS.forever</p>
+            </div>
+
+            <div class="hack-card" onclick="executeMusicBox()">
+                <h3>&gt; PLAYLIST_HACK.mp3</h3>
+                <p>>>> Hijacking music database...<br>
+                >>> Filtering for romantic songs...<br>
+                >>> Playing: OUR_LOVE_SOUNDTRACK.wav</p>
+            </div>
+
+            <div class="hack-card" onclick="executeStoryMode()">
+                <h3>&gt; LOVE_STORY.compile</h3>
+                <p>>>> Loading relationship database...<br>
+                >>> Rendering our journey...<br>
+                >>> Status: EPIC_LOVE_STORY.exe</p>
+            </div>
+
+            <div class="hack-card" onclick="executeFinalHack()">
+                <h3>&gt; FINAL_PAYLOAD.deploy</h3>
+                <p>>>> Deploying ultimate surprise...<br>
+                >>> Initializing pati_LOVE.dll...<br>
+                >>> WARNING: SYSTEM_MELTDOWN_IMMINENT</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="hidden-exploit" style="top: 15%; left: 90%;" onclick="foundExploit('BACKDOOR_ACCESS', 'EXPLOIT_FOUND! You are the most beautiful woman in the universe, my jaan! 💖')"></div>
+    <div class="hidden-exploit" style="top: 70%; left: 5%;" onclick="foundExploit('VULNERABILITY_DETECTED', 'SYSTEM_BREACH! You make my heart glitch with love! ⚡')"></div>
+
+    <div class="terminal-window" id="terminalWindow">
+        <div style="color: #ff0000; font-family: 'Orbitron', monospace; margin-bottom: 10px;" id="terminalTitle">[SYSTEM_MESSAGE]</div>
+        <div style="color: #00ff00; font-family: 'Source Code Pro', monospace;" id="terminalMessage">Welcome!</div>
+    </div>
+
+    <div class="achievement-terminal" id="achievementTerminal">
+        <h2 style="color: #ff0000; font-family: 'Orbitron', monospace;">[ACHIEVEMENT_UNLOCKED]</h2>
+        <p id="achievementText" style="margin: 15px 0; color: #00ff00;">LEVEL_UP_DETECTED</p>
+        <button onclick="closeAchievement()" class="hack-button">ACKNOWLEDGE.exe</button>
+    </div>
+
+    <div class="story-terminal" id="storyTerminal">
+        <button class="close-btn" onclick="closeStory()">X</button>
+        <div class="story-content">
+            <h2 style="color: #ff0000; font-family: 'Orbitron', monospace; margin-bottom: 20px;">[LOVE_STORY_DATABASE.access]</h2>
+            <div class="story-text" id="storyText">
+                >>> LOADING RELATIONSHIP_DATA.sql...<br>
+                >>> QUERY: SELECT * FROM beautiful_moments WHERE wife = 'MOST_AMAZING'<br><br>
+                RESULT: The day I met you, my system got hacked by your beauty. You are my perfect code, my jaan!
+            </div>
+            <div style="margin-top: 20px;">
+                <button class="hack-button" onclick="continueStory(1)">RUN: FIRST_KISS.exe</button>
+                <button class="hack-button" onclick="continueStory(2)">EXECUTE: MARRIAGE.bat</button>
+                <button class="hack-button" onclick="continueStory(3)">LOAD: FUTURE_DREAMS.dll</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let surprisesFound = 0;
+        let badges = [];
+        let currentStoryStep = 0;
+
+        function createMatrix() {
+            const matrixBg = document.getElementById('matrixBg');
+            const chars = '01アイウエオ';
+            
+            setInterval(() => {
+                const char = document.createElement('div');
+                char.className = 'matrix-char';
+                char.textContent = chars[Math.floor(Math.random() * chars.length)];
+                char.style.left = Math.random() * 100 + 'vw';
+                char.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                matrixBg.appendChild(char);
+                
+                setTimeout(() => {
+                    char.remove();
+                }, 5000);
+            }, 100);
+        }
+
+        const hackingTexts = [
+            "INITIALIZING BIRTHDAY_HACK.exe...",
+            "BREACHING WIFE_HEART.firewall...",
+            "UPLOADING INFINITE_LOVE.payload...",
+            "SYSTEM_HIJACKED! DEPLOYING SURPRISE..."
+        ];
+
+        let textIndex = 0;
+        const loadingInterval = setInterval(() => {
+            textIndex = (textIndex + 1) % hackingTexts.length;
+            document.getElementById('loadingText').innerHTML = '<span class="typing-text">' + hackingTexts[textIndex] + '</span>';
+        }, 1000);
+
+        setTimeout(() => {
+            clearInterval(loadingInterval);
+            document.getElementById('loadingScreen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.display = 'none';
+                document.getElementById('mainContent').style.opacity = '1';
+                showTerminalMessage('SYSTEM_COMPROMISED', 'Your browser has been hacked by your LOVING AKHAND! Happy Birthday my gorgeous wife ONCE AGAIN! 💕');
+                createMatrix();
+            }, 1000);
+        }, 4000);
+
+        function showTerminalMessage(title, message) {
+            document.getElementById('terminalTitle').textContent = '[' + title + ']';
+            document.getElementById('terminalMessage').innerHTML = '>>> ' + message;
+            document.getElementById('terminalWindow').classList.add('show');
+            
+            setTimeout(() => {
+                document.getElementById('terminalWindow').classList.remove('show');
+            }, 5000);
+        }
+
+        function showAchievement(text) {
+            document.getElementById('achievementText').textContent = text;
+            document.getElementById('achievementTerminal').classList.add('show');
+        }
+
+        function closeAchievement() {
+            document.getElementById('achievementTerminal').classList.remove('show');
+        }
+
+        function addBadge(badgeText) {
+            if (!badges.includes(badgeText)) {
+                badges.push(badgeText);
+                const badge = document.createElement('span');
+                badge.className = 'hack-badge';
+                badge.textContent = badgeText;
+                document.getElementById('badgeContainer').appendChild(badge);
+                updateSurpriseCount();
+            }
+        }
+
+        function updateSurpriseCount() {
+            surprisesFound++;
+            document.getElementById('surpriseCount').textContent = surprisesFound;
+            
+            if (surprisesFound === 3) {
+                showAchievement('[LEVEL_3_HACKER] Your PATI is proud, CUTIE! 💕');
+            } else if (surprisesFound === 6) {
+                showAchievement('[MASTER_HACKER] You are amazing, MERI DUNIYA! 👑');
+            } else if (surprisesFound === 8) {
+                showAchievement('[ROOT_ACCESS] You own my heart, gorgeous SWEETHEART! 💖');
+            }
+        }
+
+        function executeMemoryHack() {
+            addBadge('MEM_HACKER');
+            showTerminalMessage('MEMORY_BREACHED', 'ACCESSING: first_date.mem... You looked stunning that day. My heart.exe crashed permanently. I love you endlessly, jaan! 💎');
+        }
+
+        function executeLoveQuiz() {
+            addBadge('LOVE_EXPERT');
+            showTerminalMessage('ALGORITHM_EXECUTED', 'PROCESSING: wife.beauty... ERROR: OVERFLOW! You are infinitely gorgeous, my HEARTBEAT! 💕');
+        }
+
+        function executePhotoGallery() {
+            addBadge('IMG_DECODER');
+            showTerminalMessage('VAULT_ACCESSED', 'SCANNING: photos.db... Every image shows perfection. You are beyond beautiful, my jaan! 📸');
+        }
+
+        function executeLoveLetters() {
+            addBadge('MSG_READER');
+            showTerminalMessage('LETTERS_DECRYPTED', 'READING: heart.txt... "You are my universe, my everything. Happy Birthday gorgeous!" - APKA PATI 💌');
+        }
+
+        function executeFutureDreams() {
+            addBadge('FUTURE_HACK');
+            showTerminalMessage('TIMELINE_LOADED', 'PREDICTION: Infinite birthdays together, eternal love. You are my forever, beautiful PATNI! 🌟');
+        }
+
+        function executeMusicBox() {
+            addBadge('AUDIO_HACK');
+            showTerminalMessage('MUSIC_HIJACKED', 'PLAYING: perfect.mp3... Because you ARE perfect in every way, my love! 🎵');
+        }
+
+        function executeStoryMode() {
+            addBadge('STORY_HACK');
+            document.getElementById('storyTerminal').style.display = 'flex';
+        }
+
+        function closeStory() {
+            document.getElementById('storyTerminal').style.display = 'none';
+        }
+
+        function executeFinalHack() {
+            addBadge('MASTER_HACK');
+            showTerminalMessage('FINAL_PAYLOAD', 'LOVE_BOMB deployed! You have hacked my heart completely. Happy Birthday my stunning QUEEN! 🎁💕');
+            
+            document.body.style.animation = 'glitchEffect 0.1s infinite';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 2000);
+        }
+
+        function foundExploit(title, message) {
+            addBadge('EXPLOIT_FOUND');
+            showTerminalMessage(title, message);
+        }
+
+        function continueStory(choice) {
+            currentStoryStep++;
+            const stories = [
+                ">>> EXECUTING: first_kiss.memory... That perfect moment when time stopped. You are my everything, jaan!",
+                ">>> LOADING: wedding_day.exe... Best day ever - you became mine forever, beautiful!",
+                ">>> RUNNING: eternal_love.dll... You are my heart, my soul, my gorgeous DHRAMPATNI!"
+            ];
+            
+            if (currentStoryStep < stories.length) {
+                document.getElementById('storyText').textContent = stories[currentStoryStep];
+            } else {
+                closeStory();
+                showTerminalMessage('STORY_COMPLETE', 'Our love story is the most beautiful code ever written! 💕');
+            }
+        }
+
+        // Random hacker messages
+        const randomHackMessages = [
+            { title: "INTRUSION_ALERT", message: "Reminder: You are absolutely stunning today! 😍" },
+            { title: "SYSTEM_ANOMALY", message: "Beauty levels are off the charts! You broke the system! 💓" },
+            { title: "SECURITY_BREACH", message: "Warning: Husband love levels critically high! 📊💕" },
+            { title: "BUFFER_OVERFLOW", message: "Error: Cannot process this much beauty in one person! ✨" }
+        ];
+
+        setInterval(() => {
+            const randomMsg = randomHackMessages[Math.floor(Math.random() * randomHackMessages.length)];
+            showTerminalMessage(randomMsg.title, randomMsg.message);
+        }, 12000);
+
+        // Initialize
+        createMatrix();
+    </script>
+</body>
+</html>
